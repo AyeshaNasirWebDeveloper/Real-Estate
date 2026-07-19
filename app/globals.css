@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+::selection {
+  background: theme("colors.brass.DEFAULT");
+  color: theme("colors.ink.DEFAULT");
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid theme("colors.brass.DEFAULT");
+  outline-offset: 3px;
+}
+
+.horizon {
+  position: relative;
+  height: 1px;
+  background: theme("colors.line-dark");
+}
+.horizon.on-dark {
+  background: theme("colors.line");
+}
+.horizon-ticks {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    theme("colors.brass.DEFAULT") 0px,
+    theme("colors.brass.DEFAULT") 1px,
+    transparent 1px,
+    transparent 2.5%
+  );
+  opacity: 0.7;
+  top: -3px;
+  height: 7px;
+  background-repeat: repeat-x;
+}
+
+.eyebrow {
+  font-family: var(--font-plex), monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: theme("colors.brass.DEFAULT");
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: theme("colors.brass.DEFAULT");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
